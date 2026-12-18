@@ -189,7 +189,9 @@ jobs:
           uv venv --python 3.12 "$RUNNER_TEMP/py"
           uv pip install --python "$RUNNER_TEMP/py/bin/python" meson mako pyyaml packaging
           echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
-          python3 -m pip install --break-system-packages pyyaml mako packaging || true
+          for py in $(which -a python3) /usr/bin/python3 /opt/homebrew/bin/python3*; do
+            [ -x "$py" ] && "$py" -m pip install --break-system-packages pyyaml mako packaging 2>/dev/null || true
+          done
       - name: Rust 1.98.0 with rust-src (the bridge builds std for the guest)
         timeout-minutes: 15
         run: |
