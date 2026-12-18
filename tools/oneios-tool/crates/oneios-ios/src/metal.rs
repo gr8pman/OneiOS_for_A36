@@ -69,7 +69,6 @@ const TURNIP_CROSS_ARGS_WHY: &str =
 /// OneiOS-owned additions applied after the public UniXNU pin's patch list, in order.
 /// Used for both Rust staging and the generated compiler manifest.
 pub const MESA_PATCHES: &[&str] = &[
-    "turnip-a710.patch",
     "trace-turnip-init.patch",
     // userland/metal/turnip-idle-bo-cache.patch: the idle trim of Turnip's BO cache, applied after the trace patch.
     "turnip-idle-bo-cache.patch",
@@ -84,6 +83,7 @@ pub const MESA_PATCHES: &[&str] = &[
     "turnip-a8xx-bindless-invalidate.patch",
     // userland/metal/turnip-a830-double-pvtmem.patch (Mesa 791d6d0f, QCTDD10982019, a8xx gen1 only): double per-SP size of per-wave private memory layout.
     "turnip-a830-double-pvtmem.patch",
+    "turnip-a710.patch",
     // userland/metal/turnip-gmem-mutable-swap.patch: GMEM swap fixup, linear view->is_mutable, unpadded attachments, lazy BO GMEM preference.
     "turnip-gmem-mutable-swap.patch",
     // userland/metal/turnip-darwin-lazy-mappable-and-ro.patch: lazy BLOB_FLAG_MAPPABLE on BoAlloc, "map"/"idl"/"act" GEM_SET_NAME hints, MSM_BO_GPU_READONLY propagation.
