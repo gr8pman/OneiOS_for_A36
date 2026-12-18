@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneiOS for Galaxy A36 (SM-A366) - Adreno 710 Metal Port</title>
+  <style>
+    body {
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      color: #111;
+      background: #fff;
+    }
+
+    h1, h2 {
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 6px;
+    }
+
+    code, pre {
+      background: #f4f4f4;
+      padding: 2px 5px;
+    }
+
+    pre {
+      padding: 12px;
+      overflow-x: auto;
+      border: 1px solid #ddd;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>OneiOS for Samsung Galaxy A36 (SM-A366)</h1>
+  <p>
+    This page documents the GPU bring-up for running OneiOS (<code>iPhone18,2 24B156</code>)
+    on the Samsung Galaxy A36 (Snapdragon 6 Gen 3 / Adreno 710).
+  </p>
+
+  <h2>Hardware &amp; Target Overview</h2>
+  <table>
+    <tr>
+      <th>Component</th>
+      <th>Details</th>
+    </tr>
+    <tr>
+      <td>Device</td>
+      <td>Samsung Galaxy A36 (SM-A366)</td>
+    </tr>
+    <tr>
+      <td>GPU</td>
+      <td>Qualcomm Adreno 710 (A7XX Gen1)</td>
+    </tr>
+    <tr>
+      <td>Guest Target</td>
+      <td>iPhone18,2 (Build 24B156, arm64e, metal2vulkan-rt)</td>
+    </tr>
+    <tr>
+      <td>Repository</td>
+      <td><code>gr8pman/OneiOS_for_A36</code></td>
+    </tr>
+  </table>
+
+  <h2>How the GPU Pipeline Works</h2>
+  <ol>
+    <li>
+      <strong>Host Layer (<code>ikernel-gpuhost</code> &amp; <code>xnuhost</code>):</strong>
+      Reads KGSL hardware info from <code>/dev/kgsl-3d0</code>. Any Adreno 6xx or newer GPU
+      (including Adreno 710) automatically enables the Turnip Vulkan driver.
+    </li>
+    <li>
+      <strong>Metal-to-Vulkan Bridge (<code>metal2vulkan-rt</code>):</strong>
+      Translates iOS Metal API calls inside the guest into Vulkan commands.
+    </li>
+    <li>
+      <strong>Turnip Driver (<code>libvulkan_freedreno.dylib</code>):</strong>
+      Mesa's open-source Vulkan driver for Adreno GPUs, patched via
+      <code>userland/metal/turnip-a710.patch</code> to recognize Adreno 710 chip IDs.
+    </li>
+    <li>
+      <strong>GPU Addon (<code>NativeAdrenoMetal.gpuaddon</code>):</strong>
+      Packages the compiled Metal bundle and Turnip driver into a sidecar mounted into the guest.
+    </li>
+  </ol>
+
+  <h2>Adreno 710 Patch Details</h2>
+  <p>
+    <code>userland/metal/turnip-a710.patch</code> registers the Adreno 710 hardware IDs in
+    <code>src/freedreno/common/freedreno_devices.py</code> using the A7XX Gen1 configuration:
+  </p>
+  <pre>add_gpus([
+        GPUId(710),
+        GPUId(chip_id=0x07010000, name="FD710"),
+        GPUId(chip_id=0xffff07010000, name="FD710"),
+        GPUId(chip_id=0x43010000, name="FD710"),
+        GPUId(chip_id=0xffff43010000, name="FD710"),
+    ], A6xxGPUInfo(
+        CHIP.A7XX,
+        [a7xx_base, a7xx_gen1],
+        num_ccu = 1,
+        tile_align_w = 64,
+        tile_align_h = 16,
+        tile_max_w = 1024,
+        tile_max_h = 1024,
+        num_vsc_pipes = 32,
+        cs_shared_mem_size = 32 * 1024,
+        wave_granularity = 2,
+        fibers_per_sp = 128 * 2 * 16,
+        magic_regs = a730_magic_regs,
+        raw_magic_regs = a730_raw_magic_regs,
+    ))</pre>
+
+  <h2>Patch Ordering Fix</h2>
+  <p>
+    In <code>tools/oneios-tool/crates/oneios-ios/src/metal.rs</code>,
+    <code>turnip-a710.patch</code> is applied after <code>turnip-a830-double-pvtmem.patch</code>.
+    Keeping the A8XX patches at their original line numbers ensures
+    <code>mesa_patch_identity.py</code> can reverse all patches cleanly to verify the pinned Mesa source.
+  </p>
+
+  <h2>Building via GitHub Actions</h2>
+  <p>
+    Because compiling the <code>arm64e</code> iOS 27 Metal bundle requires Xcode 27 and significant RAM,
+    builds run on GitHub Actions using the <code>metal-plugin.yml</code> workflow on an
+    <code>xcode-27</code> macOS runner.
+  </p>
+
+</body>
+</html>
