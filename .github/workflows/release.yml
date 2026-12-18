@@ -1459,7 +1459,7 @@ jobs:
   apk-macos:
     needs: plan
     if: needs.plan.outputs.apk == 'true' && github.event_name == 'workflow_dispatch' && inputs.macos_apk_tests
-    runs-on: xcode-27
+    runs-on: macos-15
     timeout-minutes: 45
     permissions:
       contents: read
