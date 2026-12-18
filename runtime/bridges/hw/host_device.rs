@@ -614,6 +614,32 @@ static TABLE: [HostDevice; 21] = [
     // pen (the S23 has no S Pen), a backlight cap, the corner radius, encoder=auto's codec path, the Bluetooth
     // HAL and the touch/thermal node names. Flagship Snapdragon Galaxy S-series defaults: session-mode=takeover
     // (takeover: true), ONEIOS_CPU_FAST_FIRST=1 (X3 prime first), and ONEIOS_CPU_PIN_CORE_CTL=1 (Qualcomm core_ctl).
+    // Galaxy A36 5G (Snapdragon 6 Gen 3 / SM6475, Adreno 710): SM-A366*, a36xq, platform parakeet.
+    // 1080x2340@120 Super AMOLED panel; 4x Cortex-A78 + 4x Cortex-A55 (Arm 0x41 -> A55=E, A78=P).
+    HostDevice {
+        name: "galaxy-a36",
+        label: "Galaxy A36 (SM-A366, SM6475)",
+        models: &["SM-A366"],
+        devices: &["a36xq"],
+        socs: &["SM6475"],
+        platforms: &["parakeet"],
+        config: &[
+            "panel-fallback=1080x2340@120",
+            "hw-backend-haptics=treble",
+            "hw-backend-fallback=1",
+            "session-mode=takeover",
+            "display-ack=send",
+            "gpu-level=hold",
+            "gpu-anim-hold-ms=1200",
+            "cpu-ui-hold-ms=250",
+            "sensors-hz=20",
+            "thermal-cap-uclamp-max=448",
+            "thermal-cap-dwell-ms=120000",
+            "boot-args-add=oneios-malloc-reclaim=backboardd,SpringBoard oneios-icons-generation=8 oneios-disable-jobs-add=com.apple.PerfPowerServices,com.apple.mediaanalysisd,com.apple.mediaanalysisd.service,com.apple.intelligenceflowd,com.apple.intelligenceplatformd oneios-airfair-deadline=1 oneios-gpu-role=1 oneios-screenrec=1 oneios-prewarm=1 oneios-prewarm-archive=1 oneios-prox=1 oneios-baro=1",
+        ],
+        env: &["ONEIOS_CPU_FAST_FIRST=1", "ONEIOS_CPU_PIN_CORE_CTL=1"],
+        takeover: true,
+    },
     HostDevice {
         name: "galaxy-s23",
         label: "Galaxy S23 (SM-S911, SM8550)",

@@ -3918,7 +3918,8 @@ fn native_touch_wake_host(host: &HostDevice, facts: &bhw::HostFacts) -> bool {
     if !host.takeover
         || !matches!(
             host.name,
-            "galaxy-s23"
+            "galaxy-a36"
+                | "galaxy-s23"
                 | "galaxy-s24-ultra"
                 | "galaxy-s25"
                 | "galaxy-s25-plus"

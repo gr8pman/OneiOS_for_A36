@@ -2,6 +2,29 @@
   "devices": [
     {
       "devices": [
+        "a36xq"
+      ],
+      "images": [
+        "24B156",
+        "24A446"
+      ],
+      "label": "Galaxy A36 5G (SM-A366, SM6475)",
+      "models": [
+        "SM-A366"
+      ],
+      "name": "galaxy-a36",
+      "note": "Galaxy A36 5G (SM-A366 / a36xq / SM6475 / Adreno 710): uses iOS 27.2.1 (24B156) with NativeAdrenoMetal (FD710 Turnip + metal2vulkan-rt) and 1080x2340@120 panel fallback.",
+      "platforms": [
+        "parakeet"
+      ],
+      "socs": [
+        "SM6475"
+      ],
+      "takeover": true,
+      "tested": false
+    },
+    {
+      "devices": [
         "e3q"
       ],
       "images": [
@@ -267,7 +290,7 @@
         "SM-S911"
       ],
       "name": "galaxy-s23",
-      "note": "On the Galaxy S23 this app makes and starts iOS 27.2.1 (24B156) with OneiOS's galaxy-s23 host row (1080x2340@120 fallback; the SM-S911 base, dm1q, SM8550 — the S23+ and S23 Ultra have no OneiOS host row yet); this switch, its watchdog hand-off and the return to One UI in place are not verified on a Galaxy S23 here. A return that fails restarts the phone into One UI.",
+      "note": "On the Galaxy S23 this app makes and starts iOS 27.2.1 (24B156) with OneiOS's galaxy-s23 host row (1080x2340@120 fallback; the SM-S911 base, dm1q, SM8550 \u2014 the S23+ and S23 Ultra have no OneiOS host row yet); this switch, its watchdog hand-off and the return to One UI in place are not verified on a Galaxy S23 here. A return that fails restarts the phone into One UI.",
       "platforms": [
         "kalama"
       ],

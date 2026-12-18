@@ -1,0 +1,37 @@
+# Host profile for OneiOS on the Samsung Galaxy A36 5G (SM-A366, a36xq, SM6475).
+# Source of truth for host config: runtime/bridges/hw/host_device.rs (galaxy-a36).
+
+[host]
+label = "Galaxy A36 5G"
+model_prefix = "SM-A366"
+codename = "a36xq"
+soc = "SM6475"
+platform = "parakeet"
+form = "bar"
+
+[cpu]
+nvcpu_default = 8
+note = "Snapdragon 6 Gen 3: 4x Cortex-A78 + 4x Cortex-A55 (Arm 0x41 -> A55=E, A78=P)."
+
+[gpu]
+chip_name = "Adreno 710"
+kgsl_device = "/dev/kgsl-3d0"
+path = "virtio-gpu 3D -> drm2kgsl -> KGSL (Turnip FD710 + metal2vulkan-rt)"
+status = "turnip_a710_built"
+
+[display]
+native_resolution = "1080x2340"
+refresh_hz = 120
+fallback = "1080x2340@120"
+oneios_display = "oneios-display + surfaceflinger layer"
+
+[kernel]
+page_size = 4096
+udmabuf = true
+dmabuf_heaps = true
+binderfs = true
+selinux = true
+
+[switch]
+stage = "/data/local/tmp/oneios"
+session_abi = 1
