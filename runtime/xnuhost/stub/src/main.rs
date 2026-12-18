@@ -1210,8 +1210,7 @@ fn service(config: *mut XsConfig, sp: *mut XsServicePage) -> ! {
                 let op = ops.add(i);
                 match (*op).op {
                     XS_OP_MAP => {
-                        (*op).result =
-                            ram_mmap(config, (*op).va, (*op).size, ((*op).prot & 7) as usize, (*op).offset);
+                        (*op).result = ram_mmap(config, (*op).va, (*op).size, ((*op).prot & 7) as usize, (*op).offset);
                     }
                     XS_OP_UNMAP => (*op).result = sys!(NR_MUNMAP, (*op).va, (*op).size),
                     XS_OP_PROTECT => (*op).result = sys!(NR_MPROTECT, (*op).va, (*op).size, (*op).prot & 7),

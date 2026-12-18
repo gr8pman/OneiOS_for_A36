@@ -2,29 +2,6 @@
   "devices": [
     {
       "devices": [
-        "a36xq"
-      ],
-      "images": [
-        "24B156",
-        "24A446"
-      ],
-      "label": "Galaxy A36 5G (SM-A366, SM6475)",
-      "models": [
-        "SM-A366"
-      ],
-      "name": "galaxy-a36",
-      "note": "Galaxy A36 5G (SM-A366 / a36xq / SM6475 / Adreno 710): uses iOS 27.2.1 (24B156) with NativeAdrenoMetal (FD710 Turnip + metal2vulkan-rt) and 1080x2340@120 panel fallback.",
-      "platforms": [
-        "parakeet"
-      ],
-      "socs": [
-        "SM6475"
-      ],
-      "takeover": true,
-      "tested": false
-    },
-    {
-      "devices": [
         "e3q"
       ],
       "images": [
@@ -471,6 +448,29 @@
       "platforms": [],
       "socs": [],
       "takeover": false,
+      "tested": false
+    },
+    {
+      "devices": [
+        "a36xq"
+      ],
+      "images": [
+        "24B156",
+        "24A446"
+      ],
+      "label": "Galaxy A36 5G (SM-A366, SM6475)",
+      "models": [
+        "SM-A366"
+      ],
+      "name": "galaxy-a36",
+      "note": "Galaxy A36 5G (SM-A366 / a36xq / SM6475 / Adreno 710): uses iOS 27.2.1 (24B156) with NativeAdrenoMetal (FD710 Turnip + metal2vulkan-rt) and 1080x2340@120 panel fallback.",
+      "platforms": [
+        "parakeet"
+      ],
+      "socs": [
+        "SM6475"
+      ],
+      "takeover": true,
       "tested": false
     }
   ],
